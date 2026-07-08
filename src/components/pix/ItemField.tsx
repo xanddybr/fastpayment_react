@@ -10,19 +10,19 @@ function ItemField({ descricao, quantidade, valorUnitario, onChange }: ItemField
     <fieldset className="pix-fieldset">
       <legend className="pix-legend">Dados do pedido</legend>
 
-      <div className="pix-field">
+        <div className="pix-field">
         <label className="pix-label" htmlFor="descricao">Descrição do item</label>
-        <input
+        <select
           id="descricao"
           className="pix-input"
-          type="text"
-          placeholder="Ex: Marmitex G + Refrigerante 2L"
           value={descricao}
           onChange={e => onChange('descricao', e.target.value)}
-          maxLength={80}
-        />
+        >
+          <option value="">Selecione o produto</option>
+          <option value="Pudim do Guguinha">Pudim do Guguinha</option>
+        </select>
       </div>
-
+      
       <div className="pix-row">
         <div className="pix-field">
           <label className="pix-label" htmlFor="quantidade">Quantidade</label>

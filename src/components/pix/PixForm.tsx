@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import { ItemField } from './ItemField'
-import { PhoneField } from './PhoneField'
 import { PixResult } from './PixResult'
 import { gerarPixEMV } from '../../utils/pixGenerator'
 import { PIX_CONFIG } from '../../config/pixConfig'
@@ -11,13 +10,11 @@ interface FormState {
   descricao: string
   quantidade: string
   valorUnitario: string
-  telefone: string
 }
 
 interface ResultState {
   pixCode: string
   nomeCliente: string
-  telefone: string
   descricao: string
   quantidade: number
   valorTotal: number
@@ -27,8 +24,7 @@ const EMPTY_FORM: FormState = {
   nomeCliente: '',
   descricao: '',
   quantidade: '',
-  valorUnitario: '',
-  telefone: '',
+  valorUnitario: ''
 }
 
 function PixForm() {
@@ -44,23 +40,16 @@ function PixForm() {
     setError('')
   }
 
-  function handlePhoneChange(value: string) {
-    setForm(prev => ({ ...prev, telefone: value }))
-    setError('')
-  }
-
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
 
     const qtd   = parseInt(form.quantidade, 10)
     const valor = parseFloat(form.valorUnitario)
-    const tel   = form.telefone.replace(/\D/g, '')
 
     if (!form.nomeCliente.trim()) return setError('Informe o nome do cliente.')
     if (!form.descricao.trim()) return setError('Informe a descrição do item.')
     if (!qtd || qtd < 1)        return setError('Quantidade deve ser ao menos 1.')
     if (!valor || valor <= 0)   return setError('Informe um valor válido.')
-    if (tel.length < 10)        return setError('Informe o WhatsApp com DDD (ex: 11 99999-9999).')
     if (PIX_CONFIG.chave === 'SUA_CHAVE_PIX_AQUI')
       return setError('Configure sua chave PIX em src/config/pixConfig.ts antes de usar.')
 
@@ -70,10 +59,9 @@ function PixForm() {
     setResult({
       pixCode,
       nomeCliente: form.nomeCliente.trim(),
-      telefone: form.telefone,
       descricao: form.descricao.trim(),
       quantidade: qtd,
-      valorTotal,
+      valorTotal
     })
   }
 
@@ -119,7 +107,7 @@ function PixForm() {
 
             <hr className="pix-divider" />
 
-            <PhoneField value={form.telefone} onChange={handlePhoneChange} />
+            
 
             {error && <p className="pix-error">{error}</p>}
 
