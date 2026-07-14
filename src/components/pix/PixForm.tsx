@@ -3,6 +3,9 @@ import { ItemField } from './ItemField'
 import { PixResult } from './PixResult'
 import { gerarPixEMV } from '../../utils/pixGenerator'
 import { PIX_CONFIG } from '../../config/pixConfig'
+import CustomSelect from './CustomSelect'
+import type { Item } from './CustomSelect'
+
 import './PixForm.css'
 
 interface FormState {
@@ -10,6 +13,7 @@ interface FormState {
   descricao: string
   quantidade: string
   valorUnitario: string
+  cursoSelecionadoId: string | number | null // 1. Adicionado para rastrear o ID do curso selecionado
 }
 
 interface ResultState {
@@ -24,7 +28,8 @@ const EMPTY_FORM: FormState = {
   nomeCliente: '',
   descricao: '',
   quantidade: '',
-  valorUnitario: ''
+  valorUnitario: '',
+  cursoSelecionadoId: null // Inicializa sem nenhum curso selecionado
 }
 
 function PixForm() {
@@ -32,12 +37,30 @@ function PixForm() {
   const [result, setResult] = useState<ResultState | null>(null)
   const [error, setError] = useState('')
 
+  const listaDeCursos: Item[] = [
+    { id: 1, nome: "Pudim do Guguinha", preco: 7.00 }
+  ];
+
   function handleFieldChange(
     field: 'descricao' | 'quantidade' | 'valorUnitario',
     value: string,
   ) {
     setForm(prev => ({ ...prev, [field]: value }))
     setError('')
+  }
+
+  // 2. Nova função para lidar com a seleção do curso no CustomSelect
+  function handleCursoSelect(id: string | number) {
+    const curso = listaDeCursos.find(c => c.id === id);
+    if (curso) {
+      setForm(prev => ({
+        ...prev,
+        cursoSelecionadoId: id,
+        descricao: curso.nome,                     // Preenche automaticamente o campo de descrição
+        valorUnitario: curso.preco.toString()       // Preenche automaticamente o valor unitário do curso
+      }));
+      setError('');
+    }
   }
 
   function handleSubmit(e: FormEvent) {
@@ -98,6 +121,16 @@ function PixForm() {
 
             <hr className="pix-divider" />
 
+            {/* 3. CustomSelect integrado acima dos campos para o usuário escolher o curso primeiro */}
+            <div className="pix-field" style={{ marginBottom: '15px' }}>
+              <label className="pix-label">Selecione Um item </label>
+              <CustomSelect 
+                itens={listaDeCursos} 
+                onSelect={handleCursoSelect} 
+                placeholder="Escolha um curso cadastrado..."
+              />
+            </div>
+
             <ItemField
               descricao={form.descricao}
               quantidade={form.quantidade}
@@ -106,8 +139,6 @@ function PixForm() {
             />
 
             <hr className="pix-divider" />
-
-            
 
             {error && <p className="pix-error">{error}</p>}
 

@@ -17,6 +17,49 @@
   }
 }
 
+/* Container que agrupa a linha de quantidade e valor */
+.item-field-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px; /* Espaço entre os dois campos */
+  margin-top: 15px;
+}
+
+/* Garante que os campos dividam o espaço de forma proporcional */
+.flex-item {
+  flex: 1;
+}
+
+/* Força o campo de quantidade a ser um pouco menor que o de valor, se preferir */
+.flex-item:first-child {
+  flex: 0.4; /* Ocupa 40% do espaço restante */
+}
+
+.flex-item:last-child {
+  flex: 1; /* Ocupa o restante (60%) */
+}
+
+/* Wrapper para colocar o "R$" fixo e elegante dentro do input de preço */
+.input-prefix-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-prefix {
+  position: absolute;
+  left: 12px;
+  color: #9ca3af; /* Cor cinza discreta */
+  font-weight: 500;
+  font-size: 14px;
+  pointer-events: none; /* Garante que o clique passe direto para o input */
+}
+
+/* Padding esquerdo extra para o texto digitado não encavalar no "R$" */
+.pix-input.prefix-padding {
+  padding-left: 36px;
+}
+
 .hero {
   position: relative;
 
