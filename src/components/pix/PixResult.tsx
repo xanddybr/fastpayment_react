@@ -22,7 +22,7 @@ function PixResult({ pixCode, nomeCliente, descricao, quantidade, valorTotal, on
     `📦 *Item:* ${descricao}\n` +
     `🔢 *Quantidade:* ${quantidade}x\n` +
     `💰 *Total:* ${formatarMoeda(valorTotal)}\n\n` +
-    `Efetue o pagamento via PIX usando a chave Copia e Cola que enviarei a seguir.\n\n` +
+    `Utilize a chave PIX copia e cola logo abaixo para efetuar o pagamento do seu pedido.\n\n` +
     `Qualquer dúvida é só chamar. Obrigado pela preferência! 🙏`
 
   function copiarMensagem() {

@@ -9,15 +9,17 @@ export interface Item {
 
 // 2. Tipagem das Props que o componente aceita
 interface CustomSelectProps {
+  value: string | number;
   itens: Item[];
   onSelect?: (id: string | number) => void;
   placeholder?: string;
 }
 
-const CustomSelect: React.FC<CustomSelectProps> = ({ 
+const CustomSelect: React.FC<CustomSelectProps> = ({
+  value,
   itens, 
   onSelect, 
-  placeholder = "Selecione um curso..." 
+  placeholder = "Selecione um item..." 
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<Item | null>(null);
@@ -32,6 +34,20 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
       onSelect(curso.id);
     }
   };
+
+  // Dentro do seu CustomSelect.tsx, adicione este efeito:
+    useEffect(() => {
+      if (value !== undefined) {
+        // Encontra o item correspondente ao "value" recebido por props
+        const itemCorrespondente = itens.find(
+          (item) => item.id.toString() === value.toString() || item.nome === value
+        );
+        setSelectedItem(itemCorrespondente || null);
+      } else {
+        setSelectedItem(null);
+      }
+    }, [value, itens]);
+
 
   // Efeito para detectar cliques fora do componente e fechar o menu
   useEffect(() => {
@@ -66,7 +82,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
       alignItems: 'center',
       border: '1px solid #ccc', 
       borderRadius: '6px', 
-      background: '#fff', 
+      background: '#000', 
       cursor: 'pointer',
       fontSize: '14px',
       transition: 'border-color 0.2s'
@@ -132,10 +148,10 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
                 e.currentTarget.style.backgroundColor = '#fff';
               }}
             >
-              <span style={{ color: '#1f2937', fontWeight: 500 }}>
+              <span style={{ color: '#000', fontWeight: 500 }}>
                 {curso.nome}
               </span>
-              <span style={{ color: '#10b981', fontWeight: 'bold', marginLeft: '12px' }}>
+              <span style={{ color: '#000', fontWeight: 'bold', marginLeft: '12px' }}>
                 {formatarPreco(curso.preco)}
               </span>
             </li>
