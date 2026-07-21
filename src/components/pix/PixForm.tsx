@@ -56,11 +56,10 @@ function PixForm() {
     if (!form.descricao.trim()) return setError('Informe a descrição do item.')
     if (!qtd || qtd < 1)        return setError('Quantidade deve ser ao menos 1.')
     if (!valor || valor <= 0)   return setError('Informe um valor válido.')
-    if (PIX_CONFIG.chave === 'SUA_CHAVE_PIX_AQUI')
-      return setError('Configure sua chave PIX em src/config/pixConfig.ts antes de usar.')
+
 
     const valorTotal = parseFloat((qtd * valor).toFixed(2))
-    const pixCode    = gerarPixEMV(PIX_CONFIG.chave, PIX_CONFIG.nome, PIX_CONFIG.cidade, valorTotal)
+    const pixCode    = gerarPixEMV(PIX_CONFIG.chave[0], PIX_CONFIG.nome, PIX_CONFIG.cidade, valorTotal)
 
     setResult({
       pixCode,
@@ -119,6 +118,8 @@ function PixForm() {
             <hr className="pix-divider" />
 
             {error && <p className="pix-error">{error}</p>}
+
+            
 
             <button type="submit" className="pix-btn-submit" style={{ marginTop: '20px' }}>
               ⚡ Gerar PIX Copia e Cola

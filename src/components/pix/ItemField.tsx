@@ -70,7 +70,19 @@ function ItemField({ descricao, quantidade, valorUnitario, onChange }: ItemField
             onChange={e => onChange('valorUnitario', e.target.value)}
           />
         </div>
+        <div className="pix-field">
+          <label className="pix-label" htmlFor="valorTotal">Receber em qual conta</label>
+          <select
+                id="descricao"
+                className="pix-input"
+                value=''>
+                <option value="conta03">ALEXANDRE - MERCADO PAGO</option>
+                <option value="conta02">NATALIA - MERCADO PAGO</option>
+          </select>
+            </div>
       </div>
+
+      
     </fieldset>
   )
 }
