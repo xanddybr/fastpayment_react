@@ -11,7 +11,7 @@ interface FormState {
   nomeCliente: string
   descricao: string
   quantidade: string
-  valorUnitario: string
+  valorUnitario: number
   cursoSelecionadoId: string | number | null // 1. Adicionado para rastrear o ID do curso selecionado
 }
 
@@ -27,7 +27,7 @@ const EMPTY_FORM: FormState = {
   nomeCliente: '',
   descricao: '',
   quantidade: '',
-  valorUnitario: '',
+  valorUnitario: 0,
   cursoSelecionadoId: null // Inicializa sem nenhum curso selecionado
 }
 
@@ -50,7 +50,7 @@ function PixForm() {
     e.preventDefault()
 
     const qtd   = parseInt(form.quantidade, 10)
-    const valor = parseFloat(form.valorUnitario)
+    const valor = parseFloat(form.valorUnitario.toString())
 
     if (!form.nomeCliente.trim()) return setError('Informe o nome do cliente.')
     if (!form.descricao.trim()) return setError('Informe a descrição do item.')

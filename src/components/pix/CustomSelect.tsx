@@ -62,7 +62,7 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
   }, []);
 
   const formatarPreco = (preco: number | string): string => {
-    const valor = typeof preco === 'string' ? parseFloat(preco) : preco;
+    const valor = preco !== undefined ? parseFloat(preco.toString()) : 0;
     return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   };
 

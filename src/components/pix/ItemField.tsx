@@ -3,13 +3,13 @@ import type { Item } from './CustomSelect'
 interface ItemFieldProps {
   descricao: string
   quantidade: string
-  valorUnitario: string
+  valorUnitario: number
   onChange: (field: 'descricao' | 'quantidade' | 'valorUnitario', value: string) => void
 }
 
 
 const listaDeItens: Item[] = [
-    { id: 1, nome: "Pudim do Guguinha", preco: 7.00 }
+    { id: 1, nome: "Pudim do Guguinha", preco: 7 }
   ];
 
   
@@ -65,19 +65,18 @@ function ItemField({ descricao, quantidade, valorUnitario, onChange }: ItemField
             type="number"
             min="0.01"
             step="0.01"
-            placeholder="0,00"
+            placeholder="0.00"
             value={valorUnitario}
             onChange={e => onChange('valorUnitario', e.target.value)}
           />
         </div>
         <div className="pix-field">
-          <label className="pix-label" htmlFor="valorTotal">Receber em qual conta</label>
+          <label className="pix-label" htmlFor="valorTotal">Conta</label>
           <select
                 id="descricao"
-                className="pix-input"
-                value=''>
-                <option value="conta03">ALEXANDRE - MERCADO PAGO</option>
-                <option value="conta02">NATALIA - MERCADO PAGO</option>
+                className="pix-input">
+                <option value="conta03">ALEXANDRE</option>
+                <option value="conta02">NATALIA</option>
           </select>
             </div>
       </div>
